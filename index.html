@@ -10,13 +10,13 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/app-icon-192.png">
   <link rel="icon" href="./assets/app-icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=20261208-1">
-  <script type="module" src="./app.mjs?v=20261208-1"></script>
+  <link rel="stylesheet" href="./style.css?v=20261210-1">
+  <script type="module" src="./app.mjs?v=20261210-1"></script>
 </head>
 <body>
   <header class="mast">
-    <div class="brand"><span class="seal" aria-hidden="true">瑞</span><span>瑞恩中醫診所</span></div>
-    <a class="contact-top" href="#clinic-contact">門診資訊</a>
+    <div class="brand"><span class="seal" aria-hidden="true">瑞</span><span>瑞恩中醫診所<small class="doctor-name"><span class="sep">｜</span>胡翔筑醫師</small></span></div>
+    <nav class="top-links"><a class="contact-top" href="#clinic-contact">門診資訊</a><a class="line-top line-add" href="https://line.me/R/ti/p/%40343gqqwi" target="_blank" rel="noopener noreferrer">LINE 預約</a></nav>
   </header>
   <main id="main">
     <section id="intro">
@@ -90,9 +90,10 @@
         <a class="secondary export-summary" download>下載文字摘要</a>
       </div>
       <aside id="return-visit" aria-labelledby="return-title">
-        <h2 id="return-title">準備下次回診</h2>
-        <p>需要安排回診？可先致電詢問門診時段，當天帶著這份摘要與醫師討論。</p>
-        <a href="tel:+886425620280">致電瑞恩中醫　04-2562-0280</a>
+        <h2 id="return-title">想和胡醫師聊聊？</h2>
+        <p>按下方按鈕會開啟胡翔筑醫師的 LINE，並帶入這份摘要，確認內容後按「傳送」即可，醫師會再回覆你。</p>
+        <a id="line-summary" class="line-btn line-send" href="https://line.me/R/ti/p/%40343gqqwi" target="_blank" rel="noopener noreferrer">把摘要傳給胡醫師（LINE）</a>
+        <a class="line-add line-sub" href="https://line.me/R/ti/p/%40343gqqwi" target="_blank" rel="noopener noreferrer">或先加入胡翔筑醫師 LINE 預約</a>
       </aside>
       <p id="download-status" class="note" role="status"></p>
       <button id="restart" class="text-link restart" type="button">清除本次資料並重新填寫</button>
@@ -119,6 +120,7 @@
       <div class="compare-stage" id="sim-stage"><div id="after-stage" class="layer"></div><img id="before-stage" class="layer" alt="原圖"><div class="divider"></div><input id="swipe" type="range" min="0" max="100" value="50" aria-label="左右移動，比較原圖與模擬"></div>
       <div class="pair-caption"><span>原圖</span><strong id="sim-caption"></strong></div>
       <p id="sim-description" class="quoted"></p><p class="note">這是想了解的外觀情境，出示給醫師時會與目前的自述分開。</p>
+      <a id="line-sim" class="line-btn line-send" href="https://line.me/R/ti/p/%40343gqqwi" target="_blank" rel="noopener noreferrer">傳給胡醫師聊聊這個情境（LINE）</a>
       <div class="actions"><button id="attach-goal" class="primary">帶到門診摘要</button><button id="change-sim" class="secondary">換個情境</button><button class="text-link go-report">返回摘要</button></div>
     </section>
     <section id="ai" class="panel experience" hidden>
@@ -145,7 +147,7 @@
     <noscript>請開啟瀏覽器的 JavaScript 以填寫這份自評。</noscript>
   </main>
   <footer id="clinic-contact" tabindex="-1"><div class="clinic-details"><div><h2>瑞恩中醫診所</h2><p>臺中市神岡區中山路 1333-3 號</p></div>
-    <div class="clinic-links"><a href="tel:+886425620280">致電診所 <span>04-2562-0280</span></a><a href="https://good-tcm.tw/clinic/3803080045/" target="_blank" rel="noopener noreferrer">查看門診時間 ↗</a></div></div>
+    <div class="clinic-links"><a class="line-add" href="https://line.me/R/ti/p/%40343gqqwi" target="_blank" rel="noopener noreferrer">加入胡翔筑醫師 LINE 預約</a><a href="https://good-tcm.tw/clinic/3803080045/" target="_blank" rel="noopener noreferrer">查看門診時間 ↗</a></div></div>
     <p class="local-note">重新整理會清除本次作答與照片。已下載的摘要會保留在你的裝置。</p></footer>
 </body>
 </html>

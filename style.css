@@ -185,3 +185,14 @@ summary {cursor:pointer;min-height:32px;align-content:center;font-weight:650}
 #draft-box label {display:block;margin:8px 0;color:var(--muted)}
 @media(max-width:490px){.entry-actions {display:grid}}
 @media print {#return-visit {display:none!important}}
+
+.doctor-name {font-size:.86em;font-weight:500;color:var(--muted)}
+.top-links {display:flex;align-items:center;gap:16px}
+.line-top {background:#06c755;color:#fff;font-weight:700;padding:7px 14px;border-radius:999px;text-decoration:none;font-size:.92rem;white-space:nowrap}
+.line-btn {display:flex;align-items:center;justify-content:center;min-height:50px;padding:12px 18px;margin:12px 0 4px;background:#06c755;color:#fff!important;font-weight:700;border-radius:8px;text-decoration:none;text-align:center}
+.line-btn:hover {background:#05b14c}
+#return-visit .line-btn {display:flex;color:#fff}
+#return-visit .line-sub {font-size:.92rem;font-weight:600}
+#compare .line-btn {margin:16px 0 0}
+@media(max-width:720px){.doctor-name{display:block;font-size:.78em}.doctor-name .sep{display:none}.top-links{gap:10px}}
+@media print {.line-btn,.top-links{display:none!important}}

@@ -55,7 +55,25 @@ function syncVisit() {
     else link.removeAttribute("href");
   }
   if (file) exportUrl = file.url;
+  syncLine();
 }
+const lineId = "%40343gqqwi";
+function lineText(simGoal) {
+  const lines = ["胡醫師您好，我填了臉部變化自評："];
+  for (const f of sourceFacts()) if (f.text) lines.push("・" + f.label + "：" + f.text);
+  const g = simGoal || goal;
+  if (g) lines.push("・想了解的外觀情境：" + g);
+  const qs = visitQuestions();
+  if (qs.length) lines.push("・想問醫師：" + qs.join("；"));
+  lines.push(qs.some(q => q.includes("美顏針")) ? "麻煩醫師了，謝謝！" : "想了解美顏針是否適合我，謝謝！");
+  let text = lines.join("\n");
+  if (text.length > 480) text = text.slice(0, 478) + "…";
+  return "https://line.me/R/oaMessage/" + lineId + "/?" + encodeURIComponent(text);
+}
+function syncLine() { byId("line-summary").href = lineText(); }
+byId("line-sim").addEventListener("click", () => {
+  byId("line-sim").href = lineText(byId("sim-description").textContent.trim());
+});
 byId("visit-editor").addEventListener("input", syncVisit);
 for (const link of document.querySelectorAll(".export-summary")) {
   link.onclick = () => {
