@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "瑞恩中醫｜臉部變化自評",
+  "short_name": "瑞恩門診自評",
+  "lang": "zh-Hant-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5eb",
+  "theme_color": "#173f37",
+  "icons": [
+    {"src":"./assets/app-icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"./assets/app-icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

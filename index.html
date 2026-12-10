@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173f37">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="四個問題，整理最近一個月的體重、臉部觀察與生活習慣，帶著本次摘要與醫師討論。">
+  <title>減重期間臉部變化自評｜瑞恩中醫診所</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/app-icon-192.png">
+  <link rel="icon" href="./assets/app-icon-192.png">
+  <link rel="stylesheet" href="./style.css?v=20261208-1">
+  <script type="module" src="./app.mjs?v=20261208-1"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand"><span class="seal" aria-hidden="true">瑞</span><span>瑞恩中醫診所</span></div>
+    <a class="contact-top" href="#clinic-contact">門診資訊</a>
+  </header>
+  <main id="main">
+    <section id="intro">
+      <div class="hero">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="rule"></span>候診自評</p>
+          <h1>減重期間<br><span>臉部變化自評</span></h1>
+          <p class="lead">最近照鏡子時，你注意到哪些變化？用四個問題記下自己的觀察，回診時一起和醫師聊聊。</p>
+          <div class="entry-actions">
+            <button id="start" class="primary" type="button">開始填寫</button>
+            <button id="home-follow" class="secondary" type="button">直接比較回診照片</button>
+          </div>
+          <p class="privacy">共 4 題・免填姓名與電話・可略過照片體驗</p>
+        </div>
+        <aside class="folio" aria-label="門診摘要包含的項目">
+          <div class="preview-sheet">
+            <div class="sheet-cap"><span>瑞恩中醫診所</span><span>摘要預覽</span></div>
+            <h2>我的門診摘要</h2>
+            <ol class="sample-list">
+              <li><i></i>我觀察到的臉部變化</li><li><i></i>最近一個月的體重變化</li>
+              <li><i></i>目前的體重管理方式</li><li><i></i>最近的生活習慣</li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+      <details class="privacy-info"><summary>問卷和照片會如何使用？</summary><p>四題回答、範例臉和回診實照只留在本分頁，不會上傳到任何伺服器。離開後如需保留摘要，請自行下載。</p></details>
+    </section>
+    <section id="quiz" class="panel" hidden>
+      <div class="quiz-status"><span class="eyebrow">候診自評</span><span id="step"></span></div>
+      <div id="track" class="track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h1 id="question-title" tabindex="-1"></h1>
+      <p id="hint"></p>
+      <fieldset id="choices" aria-labelledby="question-title" aria-describedby="hint"></fieldset>
+      <section id="face-detail" hidden aria-label="臉部標記與補充">
+        <div class="face-and-controls"><div id="pick-map" class="face-map"></div><div><h2>標記觀察的部位</h2><p class="note">可直接點臉圖，也可以在選項下設定自己的左、右側。</p><div id="side-fields"></div></div></div>
+        <label for="own-words">我想補充（選填）</label><textarea id="own-words" rows="2" maxlength="300" placeholder="例如：拍照時，只有右眼下的線條較明顯。"></textarea>
+      </section>
+      <div class="nav"><button id="back" class="secondary" type="button">上一題</button><button id="next" class="primary" type="button" disabled>下一題</button></div>
+    </section>
+    <section id="result" class="panel report" hidden>
+      <div class="sheet-cap"><span>瑞恩中醫診所</span><span id="date"></span></div>
+      <p class="eyebrow" id="report-kicker">本次自評</p>
+      <h1 id="result-title" tabindex="-1">我的門診摘要</h1>
+      <p class="report-help" id="report-help">請核對下方四項紀錄，看診時可出示給醫師。</p>
+      <div class="observation"><h2>我觀察到的臉部變化</h2><ul id="face-values"></ul></div>
+      <div id="report-map" class="face-map report-map" hidden></div>
+      <p id="report-words" class="quoted" hidden></p>
+      <div id="approved-box" class="observation" hidden><h2>我確認的 AI 整理</h2><p id="approved-text"></p></div>
+      <div id="goal-box" class="observation" hidden><h2>我想討論的</h2><p id="goal-text"></p><button class="text-link" id="remove-goal" type="button">移除這個模擬目標</button></div>
+      <dl id="context"></dl>
+      <details id="visit-editor" class="visit-editor"><summary>加入這次想問醫師的問題 <span>（選填）</span></summary>
+        <fieldset id="topic-options"><legend>選擇想討論的問題</legend></fieldset>
+        <label for="visit-note">或寫下自己的問題</label>
+        <textarea id="visit-note" maxlength="120" rows="2" placeholder="例如：右眼下的變化，我可以怎麼追蹤？"></textarea>
+      </details>
+      <div id="visit-display" class="observation" hidden><h2>這次想問醫師</h2><ul id="visit-questions"></ul></div>
+      <p class="note">以上為填答者自述，供門診討論。實際狀況由醫師評估。</p>
+      <p class="note" id="consultation-note"></p>
+      <div id="result-actions" class="actions">
+        <button id="present" class="primary" type="button">出示給醫師</button>
+        <button id="try-sim" class="secondary" type="button">體驗外觀模擬</button>
+        <button id="try-ai" class="secondary" type="button">AI 幫我整理</button>
+        <button id="try-follow" class="secondary" type="button">回診實照比較</button>
+        <button id="edit" class="secondary" type="button">修改答案</button>
+        <a class="secondary export-summary" download>下載文字摘要</a>
+      </div>
+      <div id="doctor-actions" class="actions" hidden>
+        <button id="exit-doctor" class="secondary" type="button">返回摘要</button>
+        <button id="print" class="secondary" type="button">列印摘要</button>
+        <button id="finish" class="secondary" type="button">結束並清除資料</button>
+        <a class="secondary export-summary" download>下載文字摘要</a>
+      </div>
+      <aside id="return-visit" aria-labelledby="return-title">
+        <h2 id="return-title">準備下次回診</h2>
+        <p>需要安排回診？可先致電詢問門診時段，當天帶著這份摘要與醫師討論。</p>
+        <a href="tel:+886425620280">致電瑞恩中醫　04-2562-0280</a>
+      </aside>
+      <p id="download-status" class="note" role="status"></p>
+      <button id="restart" class="text-link restart" type="button">清除本次資料並重新填寫</button>
+    </section>
+    <section id="sim" class="panel experience" hidden>
+      <p class="eyebrow">選用體驗</p><h1 tabindex="-1">看看不同情境下的自己</h1>
+      <div class="form-part"><h2>選擇圖片來源</h2><p class="ai-availability note" hidden>個人照片 AI 尚未開放；可以先試用範例臉，或用自己的照片查看原貌。</p>
+        <label class="pill"><input type="radio" name="source" value="sample" checked> 使用範例臉</label>
+        <label class="pill"><input type="radio" name="source" value="personal"> 使用我的照片</label>
+        <div id="personal-source" hidden><label class="upload">選取本人的正面照片<input id="portrait-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <img id="portrait-preview" class="thumb" alt="自己選擇的照片預覽" hidden>
+        <p class="note">建議選擇光線均勻、臉部清楚的正面照。</p></div>
+      </div>
+      <div class="form-part"><label for="sim-mode">選擇模擬情境</label><select id="sim-mode"></select>
+        <label for="sim-target">我想看看</label><select id="sim-target"></select>
+        <fieldset id="keep-features"><legend>我想保留（可複選）</legend></fieldset></div>
+      <div id="photo-consent-box" class="consent" hidden><label><input id="photo-consent" type="checkbox"> 這是我本人的照片，我同意將本張照片與外觀選擇經由 Google Apps Script 傳給 OpenAI 產生模擬。</label><small>診所後端不保存照片。OpenAI 預設的濫用監控資料可能保留最多 30 天。</small></div>
+      <p class="note">外觀示意供討論，無法預測實際老化、減重或療程成果。</p>
+      <p id="sim-status" class="status" role="status"></p>
+      <div class="actions"><button id="render-sim" class="primary">查看範例模擬</button><button class="secondary go-report">返回摘要</button></div>
+    </section>
+    <section id="compare" class="panel experience" hidden>
+      <p class="eyebrow">外觀情境對照</p><h1 tabindex="-1">原圖與模擬</h1>
+      <div class="compare-stage" id="sim-stage"><div id="after-stage" class="layer"></div><img id="before-stage" class="layer" alt="原圖"><div class="divider"></div><input id="swipe" type="range" min="0" max="100" value="50" aria-label="左右移動，比較原圖與模擬"></div>
+      <div class="pair-caption"><span>原圖</span><strong id="sim-caption"></strong></div>
+      <p id="sim-description" class="quoted"></p><p class="note">這是想了解的外觀情境，出示給醫師時會與目前的自述分開。</p>
+      <div class="actions"><button id="attach-goal" class="primary">帶到門診摘要</button><button id="change-sim" class="secondary">換個情境</button><button class="text-link go-report">返回摘要</button></div>
+    </section>
+    <section id="ai" class="panel experience" hidden>
+      <p class="eyebrow">選用文字整理</p><h1 tabindex="-1">AI 幫我整理</h1>
+      <p class="ai-availability note" hidden>AI 文字整理尚未開放，可以直接出示或下載原始摘要。</p>
+      <div class="observation"><h2>我的原始紀錄</h2><p id="ai-source" class="multiline"></p></div>
+      <div class="consent"><label><input id="text-consent" type="checkbox"> 我同意將上方的文字經由 Google Apps Script 傳給 OpenAI 整理。</label>
+        <small>請先確認內容。此次不會傳送照片，OpenAI 預設的濫用監控資料可能保留最多 30 天。</small></div>
+      <div class="actions"><button id="generate-text" class="primary" disabled>產生整理草稿</button><button id="original-only" class="secondary">使用原始摘要</button></div>
+      <p id="ai-status" class="status" role="status"></p>
+      <div id="draft-box" class="observation" hidden><h2>AI 整理草稿</h2><label for="draft-text">請核對部位、左右側與數字，可直接修改草稿。</label><textarea id="draft-text" maxlength="1600" rows="5"></textarea><button id="confirm-draft" class="primary">確認草稿，出示給醫師</button></div>
+    </section>
+    <section id="follow" class="panel experience" hidden>
+      <p class="eyebrow">本機比較</p><h1 tabindex="-1">回診實照比較</h1>
+      <p class="report-help">兩張照片只在這個分頁顯示，請盡量使用相似角度、光線與表情。</p>
+      <div class="follow-grid">
+        <div><h2>首次實照</h2><label for="first-date">拍攝日期</label><input id="first-date" type="date"><label class="upload">選取首次照片<input id="first-file" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="first-preview" class="follow-photo" alt="首次實照" hidden></div>
+        <div><h2>本次實照</h2><label for="last-date">拍攝日期</label><input id="last-date" type="date"><label class="upload">選取本次照片<input id="last-file" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="last-preview" class="follow-photo" alt="本次實照" hidden></div>
+      </div>
+      <div id="follow-swipe-box" hidden><div class="compare-stage"><img id="follow-new" class="layer" alt="本次實照"><img id="follow-old" class="layer" alt="首次實照"><div class="divider"></div><input type="range" id="follow-swipe" min="0" max="100" value="50" aria-label="滑動比較兩次實照"></div><div class="pair-caption"><span id="first-caption"></span><span id="last-caption"></span></div></div>
+      <p id="follow-status" class="status" role="status"></p>
+      <div class="actions"><button class="primary" id="exit-follow">返回摘要</button><button id="clear-follow" class="secondary">清除兩張照片</button></div>
+    </section>
+    <noscript>請開啟瀏覽器的 JavaScript 以填寫這份自評。</noscript>
+  </main>
+  <footer id="clinic-contact" tabindex="-1"><div class="clinic-details"><div><h2>瑞恩中醫診所</h2><p>臺中市神岡區中山路 1333-3 號</p></div>
+    <div class="clinic-links"><a href="tel:+886425620280">致電診所 <span>04-2562-0280</span></a><a href="https://good-tcm.tw/clinic/3803080045/" target="_blank" rel="noopener noreferrer">查看門診時間 ↗</a></div></div>
+    <p class="local-note">重新整理會清除本次作答與照片。已下載的摘要會保留在你的裝置。</p></footer>
+</body>
+</html>
