@@ -10,8 +10,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/app-icon-192.png">
   <link rel="icon" href="./assets/app-icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=20261210-1">
-  <script type="module" src="./app.mjs?v=20261210-1"></script>
+  <link rel="stylesheet" href="./style.css?v=20261210-2">
+  <script type="module" src="./app.mjs?v=20261210-2"></script>
 </head>
 <body>
   <header class="mast">
@@ -76,12 +76,11 @@
       <p class="note">以上為填答者自述，供門診討論。實際狀況由醫師評估。</p>
       <p class="note" id="consultation-note"></p>
       <div id="result-actions" class="actions">
-        <button id="present" class="primary" type="button">出示給醫師</button>
+        <button id="present" type="button" hidden style="display:none">出示給醫師</button>
         <button id="try-sim" class="secondary" type="button">體驗外觀模擬</button>
         <button id="try-ai" class="secondary" type="button">AI 幫我整理</button>
         <button id="try-follow" class="secondary" type="button">回診實照比較</button>
         <button id="edit" class="secondary" type="button">修改答案</button>
-        <a class="secondary export-summary" download>下載文字摘要</a>
       </div>
       <div id="doctor-actions" class="actions" hidden>
         <button id="exit-doctor" class="secondary" type="button">返回摘要</button>
@@ -94,14 +93,14 @@
         <p>按下方按鈕會開啟胡翔筑醫師的 LINE，並帶入這份摘要，確認內容後按「傳送」即可，醫師會再回覆你。</p>
         <a id="line-summary" class="line-btn line-send" href="https://line.me/R/ti/p/%40343gqqwi" target="_blank" rel="noopener noreferrer">把摘要傳給胡醫師（LINE）</a>
         <a class="line-add line-sub" href="https://line.me/R/ti/p/%40343gqqwi" target="_blank" rel="noopener noreferrer">或先加入胡翔筑醫師 LINE 預約</a>
+        <a class="faq-link" href="https://claude.ai/artifact/7yoDcnX5PJZ3UZ9C1gZ1dR" target="_blank" rel="noopener">美顏針常見問題（會痛嗎？）↗</a>
       </aside>
       <p id="download-status" class="note" role="status"></p>
       <button id="restart" class="text-link restart" type="button">清除本次資料並重新填寫</button>
     </section>
     <section id="sim" class="panel experience" hidden>
       <p class="eyebrow">選用體驗</p><h1 tabindex="-1">看看不同情境下的自己</h1>
-      <div class="form-part"><h2>選擇圖片來源</h2><p class="ai-availability note" hidden>個人照片 AI 尚未開放；可以先試用範例臉，或用自己的照片查看原貌。</p>
-        <label class="pill"><input type="radio" name="source" value="sample" checked> 使用範例臉</label>
+      <div class="form-part" style="display:none"><label class="pill"><input type="radio" name="source" value="sample" checked> 使用範例臉</label>
         <label class="pill"><input type="radio" name="source" value="personal"> 使用我的照片</label>
         <div id="personal-source" hidden><label class="upload">選取本人的正面照片<input id="portrait-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
         <img id="portrait-preview" class="thumb" alt="自己選擇的照片預覽" hidden>
@@ -125,7 +124,7 @@
     </section>
     <section id="ai" class="panel experience" hidden>
       <p class="eyebrow">選用文字整理</p><h1 tabindex="-1">AI 幫我整理</h1>
-      <p class="ai-availability note" hidden>AI 文字整理尚未開放，可以直接出示或下載原始摘要。</p>
+      
       <div class="observation"><h2>我的原始紀錄</h2><p id="ai-source" class="multiline"></p></div>
       <div class="consent"><label><input id="text-consent" type="checkbox"> 我同意將上方的文字經由 Google Apps Script 傳給 OpenAI 整理。</label>
         <small>請先確認內容。此次不會傳送照片，OpenAI 預設的濫用監控資料可能保留最多 30 天。</small></div>
@@ -148,6 +147,6 @@
   </main>
   <footer id="clinic-contact" tabindex="-1"><div class="clinic-details"><div><h2>瑞恩中醫診所</h2><p>臺中市神岡區中山路 1333-3 號</p></div>
     <div class="clinic-links"><a class="line-add" href="https://line.me/R/ti/p/%40343gqqwi" target="_blank" rel="noopener noreferrer">加入胡翔筑醫師 LINE 預約</a><a href="https://good-tcm.tw/clinic/3803080045/" target="_blank" rel="noopener noreferrer">查看門診時間 ↗</a></div></div>
-    <p class="local-note">重新整理會清除本次作答與照片。已下載的摘要會保留在你的裝置。</p></footer>
+    <p class="local-note">重新整理會清除本次作答與照片。</p></footer>
 </body>
 </html>

@@ -196,3 +196,4 @@ summary {cursor:pointer;min-height:32px;align-content:center;font-weight:650}
 #compare .line-btn {margin:16px 0 0}
 @media(max-width:720px){.doctor-name{display:block;font-size:.78em}.doctor-name .sep{display:none}.top-links{gap:10px}}
 @media print {.line-btn,.top-links{display:none!important}}
+#return-visit .faq-link {display:flex;margin-top:4px;font-size:.92rem;font-weight:600}

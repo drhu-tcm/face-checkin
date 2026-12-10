@@ -13,7 +13,7 @@ let locations = {};
 let goal = "", approved = "";
 const note = () => byId("own-words").value.trim();
 const aiAvailable = Boolean(apiOrigin.trim());
-byId("consultation-note").textContent = aiAvailable ? "出示或列印摘要不會自動傳送資料。" : "目前可使用原始摘要、範例與本機照片比較，AI 線上整理尚未啟用。";
+byId("consultation-note").textContent = "";
 byId("try-ai").hidden = !aiAvailable;
 function faceLabels() {
   return questions[1].options.filter(([id]) => answers[1].includes(id)).map(([id,t]) =>
