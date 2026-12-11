@@ -1,22 +1,18 @@
 export const questions = [
   {
-    key: "weight", label: "最近一個月的體重變化", title: "最近一個月，你的體重變化是多少？",
-    hint: "單選。請和一個月前的體重比較。",
+    key: "weight", label: "目前的減重進度", title: "你目前的減重進度到哪個階段了？",
+    hint: "單選。",
     options: [
-      ["steady", "持平或增加"], ["under3", "有減少，但未滿 3 公斤"],
-      ["under5", "減少 3 公斤至未滿 5 公斤"], ["atleast5", "減少 5 公斤以上"],
-      ["unsure", "不確定或沒有量體重"]
+      ["start", "剛起步，準備開始飲食控制或運動"], ["lost3to5", "已經瘦了 3～5 公斤，身邊開始有人發現"],
+      ["lost5plus", "狂瘦 5 公斤以上，非常有成就感！"], ["plateau", "體重卡關中，但覺得臉比身體先瘦下來"]
     ]
   },
   {
-    key: "face", label: "我觀察到的臉部變化", title: "最近照鏡子或看照片時，你注意到哪些臉部變化？",
-    hint: "可複選。只勾選自己實際觀察到的項目。",
-    multiple: true, exclusive: ["none", "unsure"],
+    key: "face", label: "最在意的臉部變化", title: "最近照鏡子或自拍時，最讓你在意的臉部變化是？",
+    hint: "單選。選 C 或 D 後，可在下方臉圖點選或取消在意的部位。",
     options: [
-      ["none", "沒有明顯變化"], ["complexion", "氣色看起來較暗沉"],
-      ["cheeks", "臉頰看起來比以前凹"], ["eyes", "眼下凹陷或淚溝較明顯"],
-      ["folds", "法令紋比以前明顯"], ["outline", "臉部輪廓看起來較鬆"],
-      ["other", "有其他變化，想當面說明"], ["unsure", "不確定或還沒留意"]
+      ["ok", "還好，氣色不錯、沒什麼明顯變化"], ["dull", "膚色暗沉、看起來比較疲憊沒光澤"],
+      ["lines", "法令紋、淚溝變明顯，好像老了好幾歲"], ["sag", "臉頰凹陷、輪廓下垂，被問「最近很累嗎？」"]
     ]
   },
   {
@@ -30,16 +26,16 @@ export const questions = [
     ]
   },
   {
-    key: "habits", label: "最近的生活習慣", title: "最近一個月，哪些情況符合你的生活？",
-    hint: "可複選。可勾選不同面向的近況。",
-    multiple: true, exclusive: ["none", "skip"],
+    key: "habits", label: "保養與作息習慣", title: "平常的保養與作息習慣是？",
+    hint: "單選。",
     options: [
-      ["regular", "睡眠大致規律"], ["poorSleep", "常熬夜或睡不好"],
-      ["stress", "感到壓力較大"], ["water", "喝水比平常少"],
-      ["skincare", "有固定的臉部保養習慣"], ["none", "以上皆不符合"], ["skip", "暫不回答"]
+      ["good", "規律保養、睡眠充足、水也喝得夠"], ["lateNight", "有在保養，但常熬夜、水喝得不多"],
+      ["dry", "保養很隨性，皮膚常覺得乾、緊繃"], ["busy", "幾乎沒時間保養，壓力大又睡不好"]
     ]
   }
 ];
+
+export const areaGroups = {lines:["eyes","folds"], sag:["cheeks","outline"]};
 
 export function emptyAnswers() {
   return questions.map(() => []);

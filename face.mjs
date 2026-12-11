@@ -1,5 +1,5 @@
 export const regions = {
-  eyes: {name:"眼下", right:[44,47], left:[71,47]},
+  eyes: {name:"淚溝", right:[44,47], left:[71,47]},
   cheeks: {name:"臉頰", right:[36,58], left:[79,58]},
   folds: {name:"法令紋", right:[45,65], left:[69,65]},
   outline: {name:"下顎", right:[36,78], left:[80,78]}

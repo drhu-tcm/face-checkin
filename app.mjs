@@ -1,6 +1,6 @@
-import {questions, emptyAnswers, choose, summarize} from "./model.mjs";
+import {questions, emptyAnswers, choose, summarize, areaGroups} from "./model.mjs?v=20261211-1";
 
-import {regions,sides,mapFace,togglePoint} from "./face.mjs";
+import {regions,sides,mapFace,togglePoint} from "./face.mjs?v=20261211-1";
 import {topics,formatVisitSummary,makeSummaryFile} from "./visit.mjs";
 import {apiOrigin} from "./api.mjs?v=20261208-1";
 import {initExperience} from "./experience.mjs?v=20261208-1";
@@ -15,9 +15,11 @@ const note = () => byId("own-words").value.trim();
 const aiAvailable = Boolean(apiOrigin.trim());
 byId("consultation-note").textContent = "";
 byId("try-ai").hidden = !aiAvailable;
+const marked = () => Object.keys(locations);
 function faceLabels() {
+  const marks = marked().map(k => (locations[k] && locations[k] !== "unspecified" ? sides[locations[k]] : "") + regions[k].name);
   return questions[1].options.filter(([id]) => answers[1].includes(id)).map(([id,t]) =>
-    locations[id] && locations[id] !== "unspecified" ? t + "（" + sides[locations[id]] + "）" : t);
+    marks.length ? t + "（在意部位：" + marks.join("、") + "）" : t);
 }
 function sourceFacts() {
   const items=summarize(answers).map(row=>({key:row.key,label:row.label,text:row.key==="face"?faceLabels().join("、"):row.values.join("、")}));
@@ -86,19 +88,17 @@ function syncFace() {
   const isFace=step===1;
   byId("face-detail").hidden=!isFace;
   if(!isFace)return;
-  for(const key of Object.keys(locations))if(!answers[1].includes(key))delete locations[key];
-  const updateMap=()=>mapFace(byId("pick-map"),answers[1],locations,(key,side)=>{
-    const next=togglePoint(locations[key],side);
-    if(next){
-      if(!answers[1].includes(key))answers[1]=choose(questions[1],answers[1],key);
-      locations[key]=next;
-    }else{
-      delete locations[key];answers[1]=answers[1].filter(id=>id!==key);
+  const updateMap=()=>mapFace(byId("pick-map"),marked(),locations,(key,side)=>{
+    const next=togglePoint(locations[key]==="unspecified"?undefined:locations[key],side);
+    if(next)locations[key]=next;else delete locations[key];
+    if(next&&!areaGroups[answers[1][0]]){
+      const group=Object.keys(areaGroups).find(g=>areaGroups[g].includes(key));
+      if(group)answers[1]=[group];
     }
     approved="";syncChoices();
   });
   updateMap();
-  const nodes=answers[1].filter(key=>regions[key]).map(key=>{
+  const nodes=marked().map(key=>{
     const label=document.createElement("label"),select=document.createElement("select");
     label.append(regions[key].name+"的位置");
     for(const [value,text] of Object.entries(sides))select.add(new Option(text,value));
@@ -129,16 +129,20 @@ function showQuestion(index) {
   Array.from(byId("track").children).forEach((bar, i) => bar.classList.toggle("filled", i <= index));
   byId("back").hidden = index === 0;
   byId("next").textContent = index === questions.length - 1 ? "查看本次摘要" : "下一題";
-  const options = q.options.map(([id, label]) => {
+  const options = q.options.map(([id, label], n) => {
     const option = document.createElement("label");
     option.className = "choice";
+    const letter = document.createElement("b");
+    letter.className = "letter";
+    letter.textContent = "ABCDEFGH"[n];
+    letter.setAttribute("aria-hidden", "true");
     const control = document.createElement("input");
     control.type = q.multiple ? "checkbox" : "radio";
     control.name = q.key;
     control.value = id;
     const text = document.createElement("span");
     text.textContent = label;
-    option.append(control, text);
+    option.append(control, letter, text);
     return option;
   });
   byId("choices").replaceChildren(...options);
@@ -158,7 +162,7 @@ function report(doctor = false) {
   show("result");
   const rows = summarize(answers);
   const face = {values:faceLabels()};
-  mapFace(byId("report-map"),answers[1],locations);
+  mapFace(byId("report-map"),marked(),locations);
   byId("report-words").textContent=note() ? "我的補充　"+note() : "";
   byId("report-words").hidden=!note();
   byId("goal-text").textContent=goal;
@@ -198,8 +202,9 @@ function report(doctor = false) {
 
 byId("choices").addEventListener("change", event => {
   approved="";
-  if(step===1&&questions[1].exclusive.includes(event.target.value)&&event.target.checked){
+  if(step===1){
     locations={};
+    for(const key of areaGroups[event.target.value]||[])locations[key]="both";
   }
   answers[step] = choose(questions[step], answers[step], event.target.value);
   syncChoices();
