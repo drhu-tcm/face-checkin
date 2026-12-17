@@ -207,3 +207,20 @@ summary {cursor:pointer;min-height:32px;align-content:center;font-weight:650}
 #choices .choice:has(input:checked) .letter {background:var(--green);color:#fff}
 #choices .choice:focus-within {outline:2px solid #a35b15;outline-offset:2px}
 #choices {display:grid;gap:12px}
+
+/* pain tips, treatment flow, cost note */
+#return-visit .tip-card {margin:12px 0 14px;padding:14px 16px;background:#fff;border-left:4px solid var(--green);border-radius:6px}
+#return-visit .tip-card h3 {margin:0 0 6px;font-size:1.05rem;color:var(--green)}
+#return-visit .tip-card ul {margin:0;padding-left:1.2em;line-height:1.75}
+#return-visit .flow {margin:12px 0;background:#fff;border:1.5px solid var(--green);border-radius:10px}
+#return-visit .flow summary {list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+#return-visit .flow summary::-webkit-details-marker {display:none}
+#return-visit .flow summary b {display:block;font-size:1.02rem;line-height:1.5}
+#return-visit .flow summary i {display:block;font-size:.85rem;color:var(--muted);font-style:italic}
+#return-visit .flow-plus {flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;font-size:1.6rem;line-height:1;transition:transform .25s}
+#return-visit .flow[open] .flow-plus {transform:rotate(45deg)}
+#return-visit .flow > p, #return-visit .flow > ol {margin:0 16px 14px}
+#return-visit .flow > p {font-size:.95rem;color:var(--muted)}
+#return-visit .flow ol {padding-left:1.4em;line-height:1.8}
+#return-visit .flow ol li::marker {color:var(--green);font-weight:700}
+#return-visit .cost-note {margin:10px 0 0;padding:10px 14px;background:#fff6e5;border-radius:6px;font-weight:600}

@@ -197,6 +197,8 @@ function report(doctor = false) {
   byId("remove-goal").hidden = doctor;
   syncVisit();
   byId("doctor-actions").hidden = !doctor;
+  byId("pain-tips").hidden = answers[2][0] !== "pain";
+  byId("cost-note").hidden = answers[2][0] !== "cost";
   focusTitle("result-title");
 }
 
