@@ -16,13 +16,11 @@ export const questions = [
     ]
   },
   {
-    key: "method", label: "目前的體重管理方式", title: "你目前用哪些方式管理體重？",
-    hint: "可複選。選出符合近況的方式。",
-    multiple: true, exclusive: ["none", "skip"],
+    key: "concern", label: "臉部保養最在意的事", title: "如果想為臉部做點保養，你最在意的是？",
+    hint: "單選。",
     options: [
-      ["diet", "調整飲食內容或份量"], ["activity", "增加運動或日常活動"],
-      ["meals", "斷食或減少餐次"], ["medication", "使用減重藥物或針劑"],
-      ["other", "其他方式"], ["none", "目前沒有特別管理"], ["skip", "暫不回答"]
+      ["pain", "怕痛，對針有點緊張"], ["downtime", "怕紅腫或瘀青，影響上班或見人"],
+      ["natural", "想要自然，不要一看就知道有做"], ["cost", "想先了解療程與費用"]
     ]
   },
   {
