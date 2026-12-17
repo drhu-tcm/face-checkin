@@ -10,8 +10,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/app-icon-192.png">
   <link rel="icon" href="./assets/app-icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=20261217-2">
-  <script type="module" src="./app.mjs?v=20261217-2"></script>
+  <link rel="stylesheet" href="./style.css?v=20261217-3">
+  <script type="module" src="./app.mjs?v=20261217-3"></script>
 </head>
 <body>
   <header class="mast">
@@ -118,6 +118,27 @@
       </aside>
       <p id="download-status" class="note" role="status"></p>
       <button id="restart" class="text-link restart" type="button">清除本次資料並重新填寫</button>
+    </section>
+    <section id="quick" class="panel experience" hidden>
+      <p class="eyebrow">選用體驗</p>
+      <h1 tabindex="-1">看看不同狀態的臉</h1>
+      <p class="note">左右拖曳中間的線，比較原圖與對照圖。</p>
+      <div class="ba" id="ba">
+        <img src="assets/base.webp" alt="範例臉原圖" width="180" height="180">
+        <img id="ba-after" class="ba-after" src="assets/age.webp" alt="範例臉對照圖" width="180" height="180">
+        <span class="ba-tag ba-l">原圖</span><span class="ba-tag ba-r">對照</span>
+        <span class="ba-line" aria-hidden="true"><i>‹ ›</i></span>
+        <input id="ba-range" type="range" min="0" max="100" value="50" aria-label="拖曳比較原圖與對照圖">
+      </div>
+      <div class="ba-tabs" role="group" aria-label="選擇對照狀態">
+        <button type="button" data-k="age" aria-pressed="true">疲憊沒精神</button>
+        <button type="button" data-k="contour" aria-pressed="false">瘦下來的輪廓</button>
+        <button type="button" data-k="glow" aria-pressed="false">透亮有光澤</button>
+      </div>
+      <p id="ba-desc" class="ba-desc"></p>
+      <p class="note">範例示意供討論，無法預測實際老化、減重或療程成果。</p>
+      <a id="line-quick" class="line-btn line-send" href="https://line.me/R/ti/p/%40343gqqwi" target="_blank" rel="noopener noreferrer">傳給胡醫師聊聊（LINE）</a>
+      <div class="actions"><button id="quick-back" class="secondary" type="button">返回摘要</button></div>
     </section>
     <section id="sim" class="panel experience" hidden>
       <p class="eyebrow">選用體驗</p><h1 tabindex="-1">看看不同情境下的自己</h1>

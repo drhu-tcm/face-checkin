@@ -109,10 +109,31 @@ function syncFace() {
 }
 byId("own-words").addEventListener("input",()=>{approved="";});
 
+const quickStates = {
+  age:{name:"疲憊沒精神",desc:"睡不好、壓力大的時候，眼周與法令紋看起來更明顯，氣色也比較暗。"},
+  contour:{name:"瘦下來的輪廓",desc:"體重下降後，下顎線比較清楚，雙頰看起來稍瘦。"},
+  glow:{name:"透亮有光澤",desc:"氣色透亮、膚況有光澤的樣子。"}
+};
+let quickKey = "age";
+function setQuick(k) {
+  quickKey = k;
+  byId("ba-after").src = "assets/" + k + ".webp";
+  byId("ba-desc").textContent = quickStates[k].desc;
+  for (const b of document.querySelectorAll(".ba-tabs button")) b.setAttribute("aria-pressed", String(b.dataset.k === k));
+}
+function setSplit(v) { byId("ba").style.setProperty("--pos", v + "%"); }
+byId("ba-range").addEventListener("input", e => setSplit(e.target.value));
+for (const b of document.querySelectorAll(".ba-tabs button")) b.addEventListener("click", () => setQuick(b.dataset.k));
+byId("try-sim").onclick = () => { setQuick(quickKey); setSplit(byId("ba-range").value); show("quick"); };
+byId("quick-back").addEventListener("click", () => report());
+byId("line-quick").addEventListener("click", () => {
+  byId("line-quick").href = lineText("我看了「" + quickStates[quickKey].name + "」的範例，想聊聊");
+});
+
 function show(id) {
-  for (const name of ["intro","quiz","result","sim","compare","ai","follow"]) byId(name).hidden = name !== id;
+  for (const name of ["intro","quiz","result","quick","sim","compare","ai","follow"]) byId(name).hidden = name !== id;
   window.scrollTo(0, 0);
-  if (!["intro","quiz","result"].includes(id)) byId(id).querySelector("h1").focus({preventScroll:true});
+  if (!["intro","quiz","result"].includes(id)) byId(id).querySelector("h1")?.focus({preventScroll:true});
 }
 
 function focusTitle(id) {
