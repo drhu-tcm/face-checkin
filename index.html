@@ -10,8 +10,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/app-icon-192.png">
   <link rel="icon" href="./assets/app-icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=20261218-2">
-  <script type="module" src="./app.mjs?v=20261218-2"></script>
+  <link rel="stylesheet" href="./style.css?v=20261218-3">
+  <script type="module" src="./app.mjs?v=20261218-3"></script>
 </head>
 <body>
   <header class="mast">
@@ -177,7 +177,36 @@
         <div><h2>首次實照</h2><label for="first-date">拍攝日期</label><input id="first-date" type="date"><label class="upload">選取首次照片<input id="first-file" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="first-preview" class="follow-photo" alt="首次實照" hidden></div>
         <div><h2>本次實照</h2><label for="last-date">拍攝日期</label><input id="last-date" type="date"><label class="upload">選取本次照片<input id="last-file" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="last-preview" class="follow-photo" alt="本次實照" hidden></div>
       </div>
-      <div id="follow-swipe-box" hidden><div class="compare-stage"><img id="follow-new" class="layer" alt="本次實照"><img id="follow-old" class="layer" alt="首次實照"><div class="divider"></div><input type="range" id="follow-swipe" min="0" max="100" value="50" aria-label="滑動比較兩次實照"></div><div class="pair-caption"><span id="first-caption"></span><span id="last-caption"></span></div></div>
+      <div id="follow-swipe-box" hidden>
+        <div class="fu-src" hidden><img id="follow-new" alt=""><img id="follow-old" alt=""><input type="range" id="follow-swipe" min="0" max="100" value="50" tabindex="-1" aria-hidden="true"></div>
+        <div class="fu-bar">
+          <div id="fu-views" class="seg" role="group" aria-label="比較方式"><button type="button" data-v="side" aria-pressed="true">並排</button><button type="button" data-v="slide" aria-pressed="false">滑桿</button></div>
+          <button id="fu-adjust" class="secondary fu-adjust" type="button">手動微調</button>
+        </div>
+        <p id="fu-status" class="note fu-status" role="status"></p>
+        <div id="fu-side" class="fu-side">
+          <figure><figcaption id="first-caption" class="cap-now"></figcaption><canvas id="cv-old" width="600" height="600" aria-label="首次實照（已對齊）"></canvas></figure>
+          <figure><figcaption id="last-caption" class="cap-state"></figcaption><canvas id="cv-new" width="600" height="600" aria-label="本次實照（已對齊）"></canvas></figure>
+        </div>
+        <div id="fu-slide" class="fu-slide" tabindex="0" role="slider" aria-label="左右拖曳比較首次與本次" hidden>
+          <canvas id="cv-new2" width="600" height="600"></canvas><canvas id="cv-old2" class="fu-clip" width="600" height="600"></canvas>
+          <span class="fu-tag fu-tl">首次</span><span class="fu-tag fu-tr">本次</span>
+          <span class="fu-line" aria-hidden="true"><i>‹ ›</i></span>
+        </div>
+        <div id="fu-adj" class="fu-adj" hidden>
+          <h2>手動微調</h2>
+          <p class="note">用一指拖曳移動、兩指縮放旋轉，把雙眼對準綠色圓圈。勾選「疊上另一張」可直接對位。</p>
+          <div id="fu-which" class="seg" role="group" aria-label="要調整哪一張"><button type="button" data-k="old" aria-pressed="false">調整首次</button><button type="button" data-k="new" aria-pressed="true">調整本次</button></div>
+          <label class="fu-ghost"><input id="fu-ghost" type="checkbox" checked> 疊上另一張（半透明）</label>
+          <canvas id="cv-adj" width="600" height="600"></canvas>
+          <div class="fu-pad">
+            <button type="button" data-n="zout" aria-label="縮小">－</button><button type="button" data-n="up" aria-label="上移">↑</button><button type="button" data-n="zin" aria-label="放大">＋</button>
+            <button type="button" data-n="left" aria-label="左移">←</button><button type="button" data-n="down" aria-label="下移">↓</button><button type="button" data-n="right" aria-label="右移">→</button>
+            <button type="button" data-n="rl" aria-label="向左轉">↺</button><button type="button" data-n="reset">重設</button><button type="button" data-n="rr" aria-label="向右轉">↻</button>
+          </div>
+          <button id="fu-done" class="primary" type="button">完成</button>
+        </div>
+      </div>
       <p id="follow-status" class="status" role="status"></p>
       <div class="actions"><button class="primary" id="exit-follow">返回摘要</button><button id="clear-follow" class="secondary">清除兩張照片</button></div>
     </section>
