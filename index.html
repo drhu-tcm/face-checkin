@@ -10,8 +10,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/app-icon-192.png">
   <link rel="icon" href="./assets/app-icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=20261218-4">
-  <script type="module" src="./app.mjs?v=20261218-4"></script>
+  <link rel="stylesheet" href="./style.css?v=20261218-5">
+  <script type="module" src="./app.mjs?v=20261218-5"></script>
 </head>
 <body>
   <header class="mast">
@@ -192,6 +192,10 @@
           <button id="fu-adjust" class="secondary fu-adjust" type="button">手動微調</button>
         </div>
         <p id="fu-status" class="note fu-status" role="status"></p>
+        <div id="fu-flip" class="fu-flip" role="alert" hidden>
+          <p>兩張照片的臉轉向相反，要把「本次」照片左右翻轉，方便比較嗎？</p>
+          <div><button id="fu-flip-yes" class="primary" type="button">翻轉</button><button id="fu-flip-no" class="secondary" type="button">不用</button></div>
+        </div>
         <div id="fu-side" class="fu-side">
           <figure><figcaption id="first-caption" class="cap-now"></figcaption><canvas id="cv-old" width="600" height="600" aria-label="首次實照（已對齊）"></canvas></figure>
           <figure><figcaption id="last-caption" class="cap-state"></figcaption><canvas id="cv-new" width="600" height="600" aria-label="本次實照（已對齊）"></canvas></figure>
@@ -205,7 +209,7 @@
           <h2>手動微調</h2>
           <p class="note">用一指拖曳移動、兩指縮放旋轉，把雙眼對準綠色圓圈。勾選「疊上另一張」可直接對位。</p>
           <div id="fu-which" class="seg" role="group" aria-label="要調整哪一張"><button type="button" data-k="old" aria-pressed="false">調整首次</button><button type="button" data-k="new" aria-pressed="true">調整本次</button></div>
-          <label class="fu-ghost"><input id="fu-ghost" type="checkbox" checked> 疊上另一張（半透明）</label>
+          <div class="fu-adj-row"><label class="fu-ghost"><input id="fu-ghost" type="checkbox" checked> 疊上另一張（半透明）</label><button id="fu-mirror" class="secondary fu-mirror" type="button">⇋ 左右翻轉</button></div>
           <canvas id="cv-adj" width="600" height="600"></canvas>
           <div class="fu-pad">
             <button type="button" data-n="zout" aria-label="縮小">－</button><button type="button" data-n="up" aria-label="上移">↑</button><button type="button" data-n="zin" aria-label="放大">＋</button>

@@ -1,6 +1,6 @@
 import {questions, emptyAnswers, choose, summarize, areaGroups} from "./model.mjs?v=20261217-1";
 
-import {initAlign} from "./align.mjs?v=20261218-4";
+import {initAlign} from "./align.mjs?v=20261218-5";
 import {regions,sides,mapFace,togglePoint} from "./face.mjs?v=20261211-1";
 import {topics,formatVisitSummary,makeSummaryFile} from "./visit.mjs";
 import {apiOrigin} from "./api.mjs?v=20261208-1";

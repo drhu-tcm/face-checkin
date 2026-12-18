@@ -27,9 +27,41 @@ async function detect(img) {
     const [L, R] = a.x < b.x ? [a, b] : [b, a];
     const dist = Math.hypot(R.x - L.x, R.y - L.y);
     if (dist < 8) return null;
-    return {cx:(L.x+R.x)/2, cy:(L.y+R.y)/2, angle:Math.atan2(R.y-L.y, R.x-L.x), scale:EYE_GAP/dist};
+    const nose = r.landmarks.getNose()[6], mid = {x:(L.x+R.x)/2, y:(L.y+R.y)/2}, jaw = r.landmarks.getJawOutline();
+    const jawL = Math.abs(mid.x - jaw[0].x) / dist, jawR = Math.abs(jaw[16].x - mid.x) / dist;
+    // 正值＝臉轉向畫面右側：鼻尖偏右、右側下顎線變短
+    const yaw = (nose.x - mid.x) / dist + 0.25 * (jawL - jawR);
+    return {cx:mid.x, cy:mid.y, angle:Math.atan2(R.y-L.y, R.x-L.x), scale:EYE_GAP/dist, yaw};
   } catch { return null; }
 }
+function mirrorImage(img) {
+  const c = document.createElement("canvas");
+  c.width = img.naturalWidth || img.width; c.height = img.naturalHeight || img.height;
+  const ctx = c.getContext("2d"); ctx.translate(c.width, 0); ctx.scale(-1, 1); ctx.drawImage(img, 0, 0);
+  return c;
+}
+function toggleFlip(key) {
+  const s = state[key]; if (!s.img) return;
+  s.flip = !s.flip;
+  s.img = s.flip ? (s.flipped ||= mirrorImage(s.orig)) : s.orig;
+  const w = s.orig.naturalWidth;
+  s.base = {...s.base, cx:w - s.base.cx, angle:-s.base.angle, yaw:s.base.yaw == null ? null : -s.base.yaw};
+  if (s.adj) { s.adj.dx = -s.adj.dx; s.adj.r = -s.adj.r; }
+  markFlip(); render();
+}
+function markFlip() {
+  $("cv-old").parentElement.classList.toggle("mirrored", !!state.old.flip);
+  $("cv-new").parentElement.classList.toggle("mirrored", !!state.new.flip);
+  $("fu-slide").classList.toggle("old-mirrored", !!state.old.flip);
+  $("fu-slide").classList.toggle("new-mirrored", !!state.new.flip);
+}
+function checkOpposite() {
+  const o = state.old.base, n = state.new.base;
+  const show = state.old.auto && state.new.auto && !state.old.flip && !state.new.flip && !flipAnswered
+    && o.yaw != null && n.yaw != null && o.yaw * n.yaw < 0 && Math.min(Math.abs(o.yaw), Math.abs(n.yaw)) > 0.07;
+  $("fu-flip").hidden = !show;
+}
+let flipAnswered = false;
 function fallback(img) {
   const w = img.naturalWidth, h = img.naturalHeight;
   return {cx:w/2, cy:h*0.42, angle:0, scale:(W*0.62)/Math.min(w, h*0.75)};
@@ -85,7 +117,8 @@ function prepare(key, imgEl) {
 async function load(s, src) {
   const img = new Image(); img.src = src; await img.decode();
   if (s.src !== src) return;
-  s.img = img; s.adj = freshAdj(); s.base = fallback(img); s.auto = false;
+  s.img = img; s.orig = img; s.flipped = null; s.flip = false; flipAnswered = false; markFlip();
+  s.adj = freshAdj(); s.base = fallback(img); s.auto = false;
   render();
   const d = await detect(img);
   if (s.src !== src) return;
@@ -113,7 +146,7 @@ function refresh() {
     render();
     if (!needs) { setStatus(); return; }
     setStep(2);
-    setTimeout(() => { if (token !== waitToken) return; setStep(3); setTimeout(() => { if (token === waitToken) { showWait(false); setStatus(); } }, 450); }, 350);
+    setTimeout(() => { if (token !== waitToken) return; setStep(3); setTimeout(() => { if (token === waitToken) { showWait(false); setStatus(); checkOpposite(); } }, 450); }, 350);
   });
 }
 function setView(v) {
@@ -148,6 +181,10 @@ export function initAlign() {
   $("fu-done").addEventListener("click", () => { $("fu-adj").hidden = true; render(); });
   for (const b of document.querySelectorAll("#fu-which button")) b.addEventListener("click", () => setEditing(b.dataset.k));
   $("fu-ghost").addEventListener("change", drawAdjust);
+  $("fu-mirror").addEventListener("click", () => toggleFlip(editing));
+  $("fu-flip-yes").addEventListener("click", () => { flipAnswered = true; toggleFlip("new"); $("fu-flip").hidden = true;
+    $("fu-status").textContent = "已將「本次」照片左右翻轉（鏡像），臉的左右側也會跟著對調，看照片時請留意。"; });
+  $("fu-flip-no").addEventListener("click", () => { flipAnswered = true; $("fu-flip").hidden = true; });
   const nudge = {zin:a=>a.z*=1.04, zout:a=>a.z/=1.04, rl:a=>a.r-=0.02, rr:a=>a.r+=0.02, up:a=>a.dy-=6, down:a=>a.dy+=6, left:a=>a.dx-=6, right:a=>a.dx+=6, reset:a=>Object.assign(a, freshAdj())};
   for (const b of document.querySelectorAll("#fu-adj [data-n]")) b.addEventListener("click", () => {
     const s = state[editing]; if (!s.adj) return; nudge[b.dataset.n](s.adj); render();
