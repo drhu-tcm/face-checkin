@@ -10,8 +10,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/app-icon-192.png">
   <link rel="icon" href="./assets/app-icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=20261217-3">
-  <script type="module" src="./app.mjs?v=20261217-3"></script>
+  <link rel="stylesheet" href="./style.css?v=20261218-1">
+  <script type="module" src="./app.mjs?v=20261218-1"></script>
 </head>
 <body>
   <header class="mast">
@@ -122,13 +122,9 @@
     <section id="quick" class="panel experience" hidden>
       <p class="eyebrow">選用體驗</p>
       <h1 tabindex="-1">看看不同狀態的臉</h1>
-      <p class="note">左右拖曳中間的線，比較原圖與對照圖。</p>
-      <div class="ba" id="ba">
-        <img src="assets/base.webp" alt="範例臉原圖" width="180" height="180">
-        <img id="ba-after" class="ba-after" src="assets/age.webp" alt="範例臉對照圖" width="180" height="180">
-        <span class="ba-tag ba-l">原圖</span><span class="ba-tag ba-r">對照</span>
-        <span class="ba-line" aria-hidden="true"><i>‹ ›</i></span>
-        <input id="ba-range" type="range" min="0" max="100" value="50" aria-label="拖曳比較原圖與對照圖">
+      <div class="pair">
+        <figure><figcaption class="cap-now">現在</figcaption><img src="assets/base.webp" alt="範例臉：現在" width="180" height="180"></figure>
+        <figure><figcaption id="ba-cap" class="cap-state">疲憊沒精神</figcaption><img id="ba-after" src="assets/age.webp" alt="範例臉：對照狀態" width="180" height="180"></figure>
       </div>
       <div class="ba-tabs" role="group" aria-label="選擇對照狀態">
         <button type="button" data-k="age" aria-pressed="true">疲憊沒精神</button>

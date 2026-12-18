@@ -119,12 +119,12 @@ function setQuick(k) {
   quickKey = k;
   byId("ba-after").src = "assets/" + k + ".webp";
   byId("ba-desc").textContent = quickStates[k].desc;
+  byId("ba-cap").textContent = quickStates[k].name;
+  byId("ba-after").alt = "範例臉：" + quickStates[k].name;
   for (const b of document.querySelectorAll(".ba-tabs button")) b.setAttribute("aria-pressed", String(b.dataset.k === k));
 }
-function setSplit(v) { byId("ba").style.setProperty("--pos", v + "%"); }
-byId("ba-range").addEventListener("input", e => setSplit(e.target.value));
 for (const b of document.querySelectorAll(".ba-tabs button")) b.addEventListener("click", () => setQuick(b.dataset.k));
-byId("try-sim").onclick = () => { setQuick(quickKey); setSplit(byId("ba-range").value); show("quick"); };
+byId("try-sim").onclick = () => { setQuick(quickKey); show("quick"); };
 byId("quick-back").addEventListener("click", () => report());
 byId("line-quick").addEventListener("click", () => {
   byId("line-quick").href = lineText("我看了「" + quickStates[quickKey].name + "」的範例，想聊聊");
