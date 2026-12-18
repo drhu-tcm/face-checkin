@@ -10,8 +10,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/app-icon-192.png">
   <link rel="icon" href="./assets/app-icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=20261218-3">
-  <script type="module" src="./app.mjs?v=20261218-3"></script>
+  <link rel="stylesheet" href="./style.css?v=20261218-4">
+  <script type="module" src="./app.mjs?v=20261218-4"></script>
 </head>
 <body>
   <header class="mast">
@@ -179,6 +179,14 @@
       </div>
       <div id="follow-swipe-box" hidden>
         <div class="fu-src" hidden><img id="follow-new" alt=""><img id="follow-old" alt=""><input type="range" id="follow-swipe" min="0" max="100" value="50" tabindex="-1" aria-hidden="true"></div>
+        <div id="fu-wait" class="fu-wait" role="status" aria-live="polite" hidden>
+          <span class="fu-spin" aria-hidden="true"></span>
+          <p class="fu-wait-title">正在幫您對齊兩張照片</p>
+          <p class="fu-wait-sub">約需 5–10 秒，請稍候一下 🌿</p>
+          <ol class="fu-steps"><li>準備辨識工具</li><li>找到臉部與雙眼</li><li>對齊兩張照片</li></ol>
+          <p class="fu-wait-note">照片只在您的手機上處理，不會上傳。</p>
+        </div>
+        <div id="fu-main">
         <div class="fu-bar">
           <div id="fu-views" class="seg" role="group" aria-label="比較方式"><button type="button" data-v="side" aria-pressed="true">並排</button><button type="button" data-v="slide" aria-pressed="false">滑桿</button></div>
           <button id="fu-adjust" class="secondary fu-adjust" type="button">手動微調</button>
@@ -205,6 +213,7 @@
             <button type="button" data-n="rl" aria-label="向左轉">↺</button><button type="button" data-n="reset">重設</button><button type="button" data-n="rr" aria-label="向右轉">↻</button>
           </div>
           <button id="fu-done" class="primary" type="button">完成</button>
+        </div>
         </div>
       </div>
       <p id="follow-status" class="status" role="status"></p>

@@ -87,15 +87,34 @@ async function load(s, src) {
   if (s.src !== src) return;
   s.img = img; s.adj = freshAdj(); s.base = fallback(img); s.auto = false;
   render();
-  if (!$("fu-status").textContent.startsWith("正在")) $("fu-status").textContent = "正在本機辨識臉部並對齊⋯（照片不會上傳）";
   const d = await detect(img);
   if (s.src !== src) return;
   if (d) { s.base = d; s.auto = true; }
   render();
 }
+let waitToken = 0;
+function setStep(i) {
+  [...document.querySelectorAll("#fu-wait li")].forEach((li, n) => { li.className = n < i ? "done" : n === i ? "active" : ""; });
+}
+function showWait(on) {
+  $("fu-wait").hidden = !on;
+  for (const id of ["fu-main"]) $(id).classList.toggle("fu-waiting", on);
+}
 function refresh() {
   if ($("follow-swipe-box").hidden) return;
-  Promise.all([prepare("old", $("follow-old")), prepare("new", $("follow-new"))]).then(() => { render(); setStatus(); });
+  const needs = ["old","new"].some(k => (($(k === "old" ? "follow-old" : "follow-new").getAttribute("src")) || "") !== state[k].src);
+  const token = ++waitToken;
+  if (needs) {
+    showWait(true); setStep(0); $("fu-status").textContent = "";
+    loadModels().catch(() => {}).finally(() => { if (token === waitToken) setStep(1); });
+  }
+  Promise.all([prepare("old", $("follow-old")), prepare("new", $("follow-new"))]).then(() => {
+    if (token !== waitToken) return;
+    render();
+    if (!needs) { setStatus(); return; }
+    setStep(2);
+    setTimeout(() => { if (token !== waitToken) return; setStep(3); setTimeout(() => { if (token === waitToken) { showWait(false); setStatus(); } }, 450); }, 350);
+  });
 }
 function setView(v) {
   view = v;
