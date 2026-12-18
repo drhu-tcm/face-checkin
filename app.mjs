@@ -117,10 +117,17 @@ const quickStates = {
 let quickKey = "age";
 function setQuick(k) {
   quickKey = k;
-  byId("ba-after").src = "assets/" + k + ".webp";
+  const swap = k === "age";
+  const state = {src:"assets/" + k + ".webp", name:quickStates[k].name};
+  const now = {src:"assets/base.webp", name:"現在"};
+  const [L, R] = swap ? [state, now] : [now, state];
+  byId("ba-left").src = L.src; byId("ba-left").alt = "範例臉：" + L.name; byId("cap-left").textContent = L.name;
+  byId("ba-after").src = R.src; byId("ba-after").alt = "範例臉：" + R.name; byId("ba-cap").textContent = R.name;
+  byId("cap-left").className = swap ? "cap-state" : "cap-now";
+  byId("ba-cap").className = swap ? "cap-now" : "cap-state";
+  byId("ba-left").parentElement.classList.toggle("is-state", swap);
+  byId("ba-after").parentElement.classList.toggle("is-state", !swap);
   byId("ba-desc").textContent = quickStates[k].desc;
-  byId("ba-cap").textContent = quickStates[k].name;
-  byId("ba-after").alt = "範例臉：" + quickStates[k].name;
   for (const b of document.querySelectorAll(".ba-tabs button")) b.setAttribute("aria-pressed", String(b.dataset.k === k));
 }
 for (const b of document.querySelectorAll(".ba-tabs button")) b.addEventListener("click", () => setQuick(b.dataset.k));

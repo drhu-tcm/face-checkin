@@ -248,4 +248,4 @@ summary {cursor:pointer;min-height:32px;align-content:center;font-weight:650}
 .pair .cap-now {background:#e4e6e1;color:#3d4a43}
 .pair .cap-state {background:var(--green);color:#fff}
 .pair img {width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
-.pair figure:last-child img {outline:3px solid var(--green);outline-offset:-3px}
+.pair figure.is-state img {outline:3px solid var(--green);outline-offset:-3px}
