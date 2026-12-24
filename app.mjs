@@ -9,6 +9,7 @@ import {initExperience} from "./experience.mjs?v=20261208-1";
 const byId = id => document.getElementById(id);
 let answers = emptyAnswers();
 let step = 0;
+let facePick = false;
 let completedOn = "";
 let locations = {};
 let goal = "", approved = "";
@@ -86,7 +87,7 @@ for (const link of document.querySelectorAll(".export-summary")) {
 byId("remove-goal").onclick = () => {goal = "";report();};
 const resetExperience = initExperience({show,report,sourceFacts,saveGoal:s=>{goal=s;},saveText:s=>{approved=s;}});
 function syncFace() {
-  const isFace=step===1;
+  const isFace=step===1&&facePick;
   byId("face-detail").hidden=!isFace;
   if(!isFace)return;
   const updateMap=()=>mapFace(byId("pick-map"),marked(),locations,(key,side)=>{
@@ -148,15 +149,17 @@ function focusTitle(id) {
   byId(id).focus({preventScroll: true});
 }
 
-function showQuestion(index) {
+function showQuestion(index, pick = false) {
   step = index;
+  facePick = pick && index === 1;
   show("quiz");
   const q = questions[index];
-  byId("question-title").textContent = q.title;
-  byId("hint").textContent = q.hint;
+  byId("question-title").textContent = facePick ? "標記你在意的部位" : q.title;
+  byId("hint").textContent = facePick ? "點臉圖上的點可以取消或加回部位，也可以用下方選單設定左、右側。" : q.hint;
+  byId("choices").hidden = facePick;
   byId("step").textContent = "第 " + (index + 1) + " 題，共 " + questions.length + " 題";
   Array.from(byId("track").children).forEach((bar, i) => bar.classList.toggle("filled", i <= index));
-  byId("back").hidden = index === 0;
+  byId("back").hidden = index === 0 && !facePick;
   byId("next").textContent = index === questions.length - 1 ? "查看本次摘要" : "下一題";
   const options = q.options.map(([id, label], n) => {
     const option = document.createElement("label");
@@ -241,9 +244,14 @@ byId("choices").addEventListener("change", event => {
   syncChoices();
 });
 byId("start").addEventListener("click", () => showQuestion(0));
-byId("back").addEventListener("click", () => { if (step > 0) showQuestion(step - 1); });
+byId("back").addEventListener("click", () => {
+  if (facePick) return showQuestion(1);
+  if (step === 2 && areaGroups[answers[1][0]]) return showQuestion(1, true);
+  if (step > 0) showQuestion(step - 1);
+});
 byId("next").addEventListener("click", () => {
   if (!answers[step].length) return;
+  if (step === 1 && !facePick && areaGroups[answers[1][0]]) return showQuestion(1, true);
   if (step < questions.length - 1) return showQuestion(step + 1);
   completedOn = new Intl.DateTimeFormat("zh-TW", {
     timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit"

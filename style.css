@@ -306,3 +306,6 @@ summary {cursor:pointer;min-height:32px;align-content:center;font-weight:650}
 .fu-adj-row {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
 .fu-adj-row .fu-ghost {margin:0}
 .fu-mirror {min-height:40px;padding:6px 14px}
+/* hero without preview card */
+.hero {grid-template-columns:1fr;min-height:0;margin:clamp(28px,5vh,56px) 0 clamp(24px,4vh,44px)}
+.intro-copy {max-width:720px}

@@ -10,8 +10,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/app-icon-192.png">
   <link rel="icon" href="./assets/app-icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=20261218-5">
-  <script type="module" src="./app.mjs?v=20261218-5"></script>
+  <link rel="stylesheet" href="./style.css?v=20261224-1">
+  <script type="module" src="./app.mjs?v=20261224-1"></script>
 </head>
 <body>
   <header class="mast">
@@ -27,20 +27,9 @@
           <p class="lead">最近照鏡子時，你注意到哪些變化？用四個問題記下自己的觀察，回診時一起和醫師聊聊。</p>
           <div class="entry-actions">
             <button id="start" class="primary" type="button">開始填寫</button>
-            <button id="home-follow" class="secondary" type="button">直接比較回診照片</button>
+            <button id="home-follow" class="secondary" type="button">照片體驗</button>
           </div>
-          <p class="privacy">共 4 題・免填姓名與電話・可略過照片體驗</p>
         </div>
-        <aside class="folio" aria-label="門診摘要包含的項目">
-          <div class="preview-sheet">
-            <div class="sheet-cap"><span>瑞恩中醫診所</span><span>摘要預覽</span></div>
-            <h2>我的門診摘要</h2>
-            <ol class="sample-list">
-              <li><i></i>最在意的臉部變化</li><li><i></i>目前的減重進度</li>
-              <li><i></i>臉部保養最在意的事</li><li><i></i>保養與作息習慣</li>
-            </ol>
-          </div>
-        </aside>
       </div>
       <details class="privacy-info"><summary>問卷和照片會如何使用？</summary><p>四題回答、範例臉和回診實照只留在本分頁，不會上傳到任何伺服器。離開後如需保留摘要，請自行下載。</p></details>
     </section>
@@ -51,7 +40,7 @@
       <p id="hint"></p>
       <fieldset id="choices" aria-labelledby="question-title" aria-describedby="hint"></fieldset>
       <section id="face-detail" hidden aria-label="臉部標記與補充">
-        <div class="face-and-controls"><div id="pick-map" class="face-map"></div><div><h2>標記觀察的部位</h2><p class="note">可直接點臉圖，也可以在選項下設定自己的左、右側。</p><div id="side-fields"></div></div></div>
+        <div class="face-and-controls"><div id="pick-map" class="face-map"></div><div><div id="side-fields"></div></div></div>
         <label for="own-words">我想補充（選填）</label><textarea id="own-words" rows="2" maxlength="300" placeholder="例如：拍照時，只有右眼下的線條較明顯。"></textarea>
       </section>
       <div class="nav"><button id="back" class="secondary" type="button">上一題</button><button id="next" class="primary" type="button" disabled>下一題</button></div>
